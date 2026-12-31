@@ -123,7 +123,10 @@ define([
                  * Removes the popup, as the next one has another content.
                  */
                 closed: function () {
-                    content.modal('destroy').remove();
+                    const popup = content.closest('.cart-popup');
+
+                    content.modal('destroy');
+                    popup.remove();
                 }
             }, content);
 
