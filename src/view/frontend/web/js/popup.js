@@ -14,14 +14,32 @@ define([
 ], function ($, customerData, $t) {
     'use strict';
 
+    /**
+     * The cart data of Magento.
+     *
+     * @typedef {Object} CartData
+     * @property {CartItem[]} [items]
+     * @property {String} [subtotal]
+     */
+
+    /**
+     * A product in the cart data of Magento.
+     *
+     * @typedef {Object} CartItem
+     * @property {String} product_id
+     * @property {String} product_name
+     * @property {{src: String, width: Number, height: Number}} [product_image]
+     * @property {Number} qty
+     */
+
     let addedProductIds = null;
 
     /**
      * Returns the added product in the cart. The newest products are the first ones.
      *
-     * @param {Array} items
-     * @param {Array} productIds
-     * @return {Object|undefined}
+     * @param {CartItem[]} items
+     * @param {String[]} productIds
+     * @return {CartItem}
      */
     function findItem(items, productIds) {
         return items.find(function (item) {
@@ -42,8 +60,8 @@ define([
     /**
      * Creates the content of the popup.
      *
-     * @param {Object} item
-     * @param {Object} cart
+     * @param {CartItem} item
+     * @param {CartData} cart
      * @return {jQuery}
      */
     function createContent(item, cart) {
@@ -123,17 +141,16 @@ define([
 
         // the cart data are updated after the product was added
         customerData.get('cart').subscribe(function (cart) {
-            const items = cart.items || [];
+            const items = cart.items || [],
+                productIds = addedProductIds;
 
-            if (addedProductIds === null || items.length === 0) {
+            if (productIds === null || items.length === 0) {
                 return;
             }
 
-            const item = findItem(items, addedProductIds);
-
             addedProductIds = null;
 
-            openPopup(createContent(item, cart), config.cartUrl);
+            openPopup(createContent(findItem(items, productIds), cart), config.cartUrl);
         });
     };
 });
