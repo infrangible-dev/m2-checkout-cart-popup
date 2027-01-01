@@ -27,6 +27,8 @@ The popup is built for the standard Magento frontend (Luma and Luma-based themes
 - Magento Open Source or Adobe Commerce 2.4.6 or newer
 - PHP 8.1 or newer
 
+For the Hyvä theme: [Infrangible Cart Popup Hyvä](https://www.infrangible.dev/modules/checkout-cart-popup-hyva).
+
 ## Installation
 
 ```bash
